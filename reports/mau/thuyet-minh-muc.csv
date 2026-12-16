@@ -1,0 +1,105 @@
+muc,thu_tu,kieu,bao_cao,ma,ten
+I,100,PHAN,,,I. Đặc điểm hoạt động của doanh nghiệp
+I.1,101,LOI,,,1. Hình thức sở hữu vốn
+I.2,102,LOI,,,2. Lĩnh vực kinh doanh
+I.3,103,LOI,,,3. Ngành nghề kinh doanh
+I.4,104,LOI,,,"4. Chu kỳ sản xuất, kinh doanh thông thường"
+I.5,105,LOI,,,5. Đặc điểm hoạt động trong năm tài chính có ảnh hưởng đến Báo cáo tài chính
+I.6,106,LOI,,,6. Cấu trúc doanh nghiệp
+I.7,107,LOI,,,7. Số lượng người lao động
+I.8,108,LOI,,,8. Tuyên bố về khả năng so sánh thông tin trên Báo cáo tài chính
+I.9,109,LOI,,,9. Thông tin khác theo quy định pháp luật có liên quan
+II,200,PHAN,,,"II. Kỳ kế toán, đơn vị tiền tệ sử dụng trong kế toán"
+II.1,201,LOI,,,1. Kỳ kế toán
+II.2,202,LOI,,,2. Đơn vị tiền tệ sử dụng trong kế toán
+III,300,PHAN,,,III. Chuẩn mực và Chế độ kế toán áp dụng
+III.1,301,LOI,,,1. Chế độ kế toán áp dụng
+III.2,302,LOI,,,2. Tuyên bố về việc tuân thủ Chuẩn mực kế toán Việt Nam và Chế độ kế toán
+IV,400,PHAN,,,"IV. Các chính sách kế toán, ước tính kế toán và các quy định pháp luật có liên quan áp dụng"
+IV.2,402,LOI,,,2. Các loại tỷ giá hối đoái áp dụng trong kế toán
+IV.4,404,LOI,,,4. Nguyên tắc ghi nhận các khoản tiền và các khoản tương đương tiền
+IV.5,405,LOI,,,5. Nguyên tắc kế toán các khoản đầu tư tài chính
+IV.6,406,LOI,,,6. Nguyên tắc kế toán nợ phải thu
+IV.7,407,LOI,,,7. Nguyên tắc kế toán hàng tồn kho
+IV.8,408,LOI,,,"8. Nguyên tắc kế toán và khấu hao TSCĐ, bất động sản đầu tư"
+IV.11,411,LOI,,,11. Nguyên tắc kế toán chi phí chờ phân bổ
+IV.12,412,LOI,,,12. Nguyên tắc kế toán phải trả người bán
+IV.13,413,LOI,,,"13. Nguyên tắc kế toán phải trả cổ tức, lợi nhuận"
+IV.14,414,LOI,,,14. Nguyên tắc ghi nhận chi phí phải trả
+IV.16,416,LOI,,,16. Nguyên tắc kế toán các khoản dự phòng phải trả
+IV.18,418,LOI,,,18. Nguyên tắc ghi nhận vay và nợ thuê tài chính
+IV.21,421,LOI,,,21. Nguyên tắc ghi nhận vốn chủ sở hữu
+IV.22,422,LOI,,,"22. Nguyên tắc và phương pháp ghi nhận doanh thu, thu nhập khác"
+IV.23,423,LOI,,,23. Nguyên tắc kế toán các khoản giảm trừ doanh thu
+IV.24,424,LOI,,,24. Nguyên tắc kế toán giá vốn hàng bán
+IV.25,425,LOI,,,25. Nguyên tắc kế toán chi phí tài chính
+IV.26,426,LOI,,,"26. Nguyên tắc kế toán chi phí bán hàng, chi phí quản lý doanh nghiệp"
+IV.28,428,LOI,,,28. Nguyên tắc ghi nhận chi phí thuế thu nhập doanh nghiệp
+IV.29,429,LOI,,,29. Các nguyên tắc và phương pháp kế toán khác
+V,500,PHAN,,,V. Thông tin bổ sung cho các khoản mục trình bày trong Báo cáo tình hình tài chính
+V.1,501,TK2,B01,111 112,1. Tiền và các khoản tương đương tiền
+V.2a,502,CK6,B01,121 122,2a. Chứng khoán kinh doanh
+V.2b,503,HTM4,B01,123 124 265 266,2b. Đầu tư nắm giữ đến ngày đáo hạn
+V.2c,504,TK4,B01,261 262 263 264,2c. Đầu tư góp vốn vào đơn vị khác
+V.3,505,DT4,B01,131 136,3. Phải thu của khách hàng
+V.4,506,TK2,B01,135,4. Phải thu khác
+V.5,507,TK2,B01,137,5. Tài sản thiếu chờ xử lý
+V.6,508,QHT,,,6. Nợ phải thu khách hàng quá hạn (theo hóa đơn)
+V.7,509,TK4,B01,141 142,7. Hàng tồn kho
+V.8,510,TK2,B01,252,8. Tài sản dở dang dài hạn
+V.9,511,ROLL,B01,222 223 225 226 228 229,"9, 10, 11. Tăng, giảm tài sản cố định hữu hình, vô hình và thuê tài chính"
+V.12,512,ROLL,B01,151 152 153 232 234 235,"12. Tăng, giảm tài sản sinh học"
+V.13,513,ROLL,B01,241 242,"13. Tăng, giảm bất động sản đầu tư"
+V.14,514,TK2,B01,161,14. Chi phí chờ phân bổ
+V.15,515,TK2,B01,164 165,15. Tài sản ngắn hạn khác
+V.16,516,ROLL,B01,321 340,"16. Vay, nợ thuê tài chính và trái phiếu phát hành"
+V.17,517,DT2,B01,311,17. Phải trả người bán
+V.17c,518,QHP,,,17c. Nợ phải trả người bán quá hạn chưa thanh toán (theo hóa đơn)
+V.18,519,TK2,B01,313,"18. Phải trả về cổ tức, lợi nhuận"
+V.19a,520,ROLL,B01,314 163,19a. Thuế và các khoản phải nộp Nhà nước
+V.19b,521,ROLL,B01,162,19b. Thuế giá trị gia tăng được khấu trừ
+V.20,522,TK2,B01,316,20. Chi phí phải trả
+V.21,523,DT2,B01,320,21. Phải trả khác (chi tiết theo đối tượng)
+V.21b,524,TK2,B01,315,21b. Phải trả người lao động
+V.22,525,TK2,B01,319,22. Doanh thu chờ phân bổ
+V.25,526,ROLL,B01,322,25. Dự phòng phải trả
+V.26,527,TK2,B01,272,26. Tài sản thuế thu nhập hoãn lại
+V.27,528,VCSH,B01,411 412 413 414 415 416 417 418 419 420,27. Vốn chủ sở hữu
+V.30,530,LOI,,,30. Các khoản mục ngoài Báo cáo tình hình tài chính
+V.32a,532,DT2,B01,132,32a. Trả trước cho người bán
+V.32b,533,DT2,B01,312,32b. Người mua trả tiền trước
+V.32c,534,TK2,B01,133 213,32c. Phải thu nội bộ
+V.32d,535,TK2,B01,317 335,32d. Phải trả nội bộ
+V.32đ,536,ROLL,B01,323,"32đ. Quỹ khen thưởng, phúc lợi"
+V.32e,537,TK2,B01,134,32e. Phải thu theo tiến độ hợp đồng xây dựng
+V.32g,538,TK2,B01,318,32g. Phải trả theo tiến độ hợp đồng xây dựng
+V.32h,539,ROLL,B01,324 344,"32h. Quỹ bình ổn giá, quỹ phát triển khoa học và công nghệ"
+V.32i,540,TK2,B01,325,32i. Giao dịch bán và mua lại trái phiếu Chính phủ
+V.32k,541,TK2,B01,342,32k. Thuế thu nhập hoãn lại phải trả
+VII,700,PHAN,,,VII. Thông tin bổ sung cho các khoản mục trình bày trong Báo cáo kết quả hoạt động kinh doanh
+VII.1,701,KQ2,B02,01,1. Tổng doanh thu bán hàng và cung cấp dịch vụ
+VII.2,702,KQ2,B02,02,2. Các khoản giảm trừ doanh thu
+VII.3,703,KQ2,B02,11,3. Giá vốn hàng bán
+VII.5,705,KQ2,B02,22,5. Doanh thu hoạt động tài chính
+VII.6,706,KQ2,B02,23,6. Chi phí tài chính
+VII.7,707,KQ2,B02,31,7. Thu nhập khác
+VII.8,708,KQ2,B02,32,8. Chi phí khác
+VII.9a,709,KQ2,B02,26,9a. Chi phí quản lý doanh nghiệp
+VII.9b,710,KQ2,B02,25,9b. Chi phí bán hàng
+VII.10,711,KQ2,B02,11 25 26,"10. Chi phí sản xuất, kinh doanh theo yếu tố"
+VII.11,712,CT2,B02,50 51 52,11. Chi phí thuế thu nhập doanh nghiệp
+VIII,800,PHAN,,,VIII. Thông tin bổ sung cho các khoản mục trình bày trong Báo cáo lưu chuyển tiền tệ
+VIII.1,801,LOI,,,1. Các khoản tiền do doanh nghiệp nắm giữ nhưng không được sử dụng
+VIII.2,802,LOI,,,2. Các giao dịch không bằng tiền ảnh hưởng đến Báo cáo lưu chuyển tiền tệ trong tương lai
+VIII.3,803,CT2,B03,33,3. Số tiền đi vay thực thu trong kỳ
+VIII.4,804,CT2,B03,34,4. Số tiền đã thực trả gốc vay trong kỳ
+IX,900,PHAN,,,IX. Những thông tin khác
+IX.1,901,LOI,,,"1. Những khoản nợ tiềm tàng, khoản cam kết và những thông tin tài chính khác"
+IX.2,902,LOI,,,2. Những sự kiện phát sinh sau ngày kết thúc kỳ kế toán
+IX.3,903,LOI,,,3. Thông tin về các bên liên quan
+IX.4,904,LOI,,,4. Báo cáo bộ phận
+IX.5,905,LOI,,,5. Thông tin so sánh
+IX.6,906,LOI,,,6. Thông tin về hoạt động liên tục
+IX.7,907,LOI,,,7. Các giả định và ước tính quan trọng
+X,1000,PHAN,,,"X. Những nội dung sửa đổi, bổ sung biểu mẫu so với mẫu của Bộ Tài chính"
+X.1,1001,LOI,,,1. Nội dung và lý do thay đổi

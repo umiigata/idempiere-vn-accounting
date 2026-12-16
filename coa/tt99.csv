@@ -1,0 +1,240 @@
+[Account_Value],[Account_Name],[Account_Description],[Account_Type],[Account_Sign],[Account_Document],[Account_Summary],[Default_Account],[Account_Parent]
+111,Tiền mặt,,Asset,,No,No,CB_ASSET_ACCT,
+112,Tiền gửi không kỳ hạn,,Asset,,No,No,B_ASSET_ACCT,
+113,Tiền đang chuyển,,Asset,,No,No,B_INTRANSIT_ACCT,
+113,Tiền đang chuyển,,Asset,,No,No,CB_CASHTRANSFER_ACCT,
+113,Tiền đang chuyển,,Asset,,No,No,B_PAYMENTSELECT_ACCT,
+121,Chứng khoán kinh doanh,,Asset,,No,Yes,,
+1211,Cổ phiếu,Bổ sung cho iDempiere; không có trong Phụ lục II,Asset,,No,No,,121
+1212,Trái phiếu kinh doanh,Bổ sung cho iDempiere; không có trong Phụ lục II,Asset,,No,No,,121
+1218,Chứng khoán và công cụ tài chính khác,Bổ sung cho iDempiere; không có trong Phụ lục II,Asset,,No,No,,121
+128,Đầu tư nắm giữ đến ngày đáo hạn,,Asset,,No,Yes,,
+1281,Tiền gửi có kỳ hạn,,Asset,,No,No,,128
+1282,Trái phiếu,,Asset,,No,No,,128
+1283,Cho vay,,Asset,,No,No,,128
+1288,Các khoản đầu tư khác nắm giữ đến ngày đáo hạn,,Asset,,No,No,,128
+131,Phải thu của khách hàng,,Asset,,No,Yes,,
+1311,Phải thu khách hàng,Bổ sung cho iDempiere; không có trong Phụ lục II,Asset,,No,No,C_RECEIVABLE_ACCT,131
+1311,Phải thu khách hàng,Bổ sung cho iDempiere; không có trong Phụ lục II,Asset,,No,No,C_RECEIVABLE_SERVICES_ACCT,131
+1312,Khách hàng ứng trước và tiền thu chưa phân bổ,Bổ sung cho iDempiere; không có trong Phụ lục II,Liability,,No,No,C_PREPAYMENT_ACCT,131
+1312,Khách hàng ứng trước và tiền thu chưa phân bổ,Bổ sung cho iDempiere; không có trong Phụ lục II,Liability,,No,No,B_UNALLOCATEDCASH_ACCT,131
+133,Thuế GTGT được khấu trừ,,Asset,,No,Yes,,
+1331,"Thuế GTGT được khấu trừ của hàng hóa, dịch vụ",,Asset,,No,No,T_CREDIT_ACCT,133
+1332,Thuế GTGT được khấu trừ của TSCĐ,,Asset,,No,No,,133
+136,Phải thu nội bộ,,Asset,,No,Yes,,
+1361,Vốn kinh doanh ở đơn vị trực thuộc,,Asset,,No,No,,136
+1362,Phải thu nội bộ về chênh lệch tỷ giá,,Asset,,No,No,,136
+1363,Phải thu nội bộ về chi phí đi vay đủ điều kiện được vốn hóa,,Asset,,No,No,,136
+1368,Phải thu nội bộ khác,,Asset,,No,No,INTERCOMPANYDUEFROM_ACCT,136
+138,Phải thu khác,,Asset,,No,Yes,,
+1381,Tài sản thiếu chờ xử lý,,Asset,,No,No,W_DIFFERENCES_ACCT,138
+1381,Tài sản thiếu chờ xử lý,,Asset,,No,No,CB_DIFFERENCES_ACCT,138
+1383,Thuế TTĐB của hàng nhập khẩu,,Asset,,No,No,,138
+1388,Phải thu khác,,Asset,,No,No,,138
+141,Tạm ứng,,Asset,,No,No,,
+151,Hàng mua đang đi đường,,Asset,,No,No,,
+152,"Nguyên liệu, vật liệu",,Asset,,No,No,,
+153,"Công cụ, dụng cụ",,Asset,,No,No,,
+154,"Chi phí sản xuất, kinh doanh dở dang",,Asset,,No,No,,
+155,Sản phẩm,,Asset,,No,No,,
+156,Hàng hóa,,Asset,,No,No,P_ASSET_ACCT,
+157,Hàng gửi đi bán,,Asset,,No,No,,
+158,"Nguyên liệu, vật tư tại kho bảo thuế",,Asset,,No,No,,
+171,"Giao dịch mua, bán lại trái phiếu chính phủ",,Asset,,No,No,,
+211,Tài sản cố định hữu hình,,Asset,,No,No,,
+212,Tài sản cố định thuê tài chính,,Asset,,No,No,,
+213,Tài sản cố định vô hình,,Asset,,No,No,,
+214,Hao mòn tài sản cố định,,Asset,,No,Yes,,
+2141,Hao mòn TSCĐ hữu hình,,Asset,,No,No,,214
+2142,Hao mòn TSCĐ thuê tài chính,,Asset,,No,No,,214
+2143,Hao mòn TSCĐ vô hình,,Asset,,No,No,,214
+2147,Hao mòn BĐSĐT,,Asset,,No,No,,214
+215,Tài sản sinh học,,Asset,,No,Yes,,
+2151,Súc vật nuôi cho sản phẩm định kỳ,,Asset,,No,Yes,,215
+21511,Súc vật nuôi cho sản phẩm định kỳ chưa đạt đến giai đoạn trưởng thành,,Asset,,No,No,,2151
+21512,Súc vật nuôi cho sản phẩm định kỳ đạt đến giai đoạn trưởng thành,,Asset,,No,Yes,,2151
+215121,Nguyên giá,,Asset,,No,No,,21512
+215122,Giá trị khấu hao lũy kế,,Asset,,No,No,,21512
+2152,Súc vật nuôi lấy sản phẩm một lần,,Asset,,No,No,,215
+2153,Cây trồng theo mùa vụ hoặc lấy sản phẩm một lần,,Asset,,No,No,,215
+217,Bất động sản đầu tư,,Asset,,No,No,,
+221,Đầu tư vào công ty con,,Asset,,No,No,,
+222,"Đầu tư vào công ty liên doanh, liên kết",,Asset,,No,No,,
+228,Đầu tư khác,,Asset,,No,Yes,,
+2281,Đầu tư góp vốn vào đơn vị khác,,Asset,,No,No,,228
+2288,Đầu tư khác,,Asset,,No,No,,228
+229,Dự phòng tổn thất tài sản,,Asset,,No,Yes,,
+2291,Dự phòng giảm giá chứng khoán kinh doanh,,Asset,,No,No,,229
+2292,Dự phòng tổn thất đầu tư vào đơn vị khác,,Asset,,No,No,,229
+2293,Dự phòng phải thu khó đòi,,Asset,,No,No,,229
+2294,Dự phòng giảm giá hàng tồn kho,,Asset,,No,No,,229
+2295,Dự phòng tổn thất tài sản sinh học,,Asset,,No,No,,229
+241,Xây dựng cơ bản dở dang,,Asset,,No,Yes,,
+2411,Mua sắm TSCĐ,,Asset,,No,No,,241
+2412,Xây dựng cơ bản,,Asset,,No,No,PJ_ASSET_ACCT,241
+2412,Xây dựng cơ bản,,Asset,,No,No,PJ_WIP_ACCT,241
+2413,"Sửa chữa, bảo dưỡng định kỳ TSCĐ",,Asset,,No,No,,241
+2414,"Nâng cấp, cải tạo TSCĐ",,Asset,,No,No,,241
+242,Chi phí chờ phân bổ,,Asset,,No,No,,
+243,Tài sản thuế thu nhập hoãn lại,,Asset,,No,No,,
+244,"Ký quỹ, ký cược",,Asset,,No,No,,
+331,Phải trả cho người bán,,Liability,,No,Yes,,
+3311,Phải trả người bán,Bổ sung cho iDempiere; không có trong Phụ lục II,Liability,,No,No,V_LIABILITY_ACCT,331
+3311,Phải trả người bán,Bổ sung cho iDempiere; không có trong Phụ lục II,Liability,,No,No,V_LIABILITY_SERVICES_ACCT,331
+3312,Ứng trước cho người bán,Bổ sung cho iDempiere; không có trong Phụ lục II,Asset,,No,No,V_PREPAYMENT_ACCT,331
+3313,Hàng đã nhận chưa có hóa đơn,Bổ sung cho iDempiere; không có trong Phụ lục II,Liability,,No,No,NOTINVOICEDRECEIPTS_ACCT,331
+3314,Trung gian đối chiếu hóa đơn mua hàng,Bổ sung cho iDempiere; không có trong Phụ lục II,Liability,,No,No,P_INVENTORYCLEARING_ACCT,331
+3315,Trung gian chi phí mua hàng,Bổ sung cho iDempiere; không có trong Phụ lục II,Liability,,No,No,P_LANDEDCOSTCLEARING_ACCT,331
+332,"Phải trả cổ tức, lợi nhuận",,Liability,,No,No,,
+333,Thuế và các khoản phải nộp Nhà nước,,Liability,,No,Yes,,
+3331,Thuế giá trị gia tăng phải nộp,,Liability,,No,Yes,,333
+33311,Thuế GTGT đầu ra,,Liability,,No,No,T_DUE_ACCT,3331
+33312,Thuế GTGT hàng nhập khẩu,,Liability,,No,No,,3331
+3332,Thuế tiêu thụ đặc biệt,,Liability,,No,No,,333
+3333,"Thuế xuất, nhập khẩu",,Liability,,No,No,,333
+3334,Thuế thu nhập doanh nghiệp,,Liability,,No,No,,333
+3335,Thuế thu nhập cá nhân,,Liability,,No,No,,333
+3336,Thuế tài nguyên,,Liability,,No,No,,333
+3337,"Thuế nhà đất, tiền thuê đất",,Liability,,No,No,,333
+3338,Thuế bảo vệ môi trường và các loại thuế khác,,Liability,,No,Yes,,333
+33381,Thuế bảo vệ môi trường,,Liability,,No,No,,3338
+33382,Các loại thuế khác,,Liability,,No,No,,3338
+3339,"Phí, lệ phí và các khoản phải nộp khác",,Liability,,No,No,,333
+334,Phải trả người lao động,,Liability,,No,No,,
+335,Chi phí phải trả,,Liability,,No,No,,
+336,Phải trả nội bộ,,Liability,,No,Yes,,
+3361,Phải trả nội bộ về vốn kinh doanh,,Liability,,No,No,,336
+3362,Phải trả nội bộ về chênh lệch tỷ giá,,Liability,,No,No,,336
+3363,Phải trả nội bộ về chi phí đi vay đủ điều kiện được vốn hóa,,Liability,,No,No,,336
+3368,Phải trả nội bộ khác,,Liability,,No,No,INTERCOMPANYDUETO_ACCT,336
+337,Thanh toán theo tiến độ hợp đồng xây dựng,,Liability,,No,No,,
+338,"Phải trả, phải nộp khác",,Liability,,No,Yes,,
+3381,Tài sản thừa chờ giải quyết,,Liability,,No,No,,338
+3382,Kinh phí công đoàn,,Liability,,No,No,,338
+3383,Bảo hiểm xã hội,,Liability,,No,No,,338
+3384,Bảo hiểm y tế,,Liability,,No,No,,338
+3386,Bảo hiểm thất nghiệp,,Liability,,No,No,,338
+3387,Doanh thu chờ phân bổ,,Liability,,No,No,UNEARNEDREVENUE_ACCT,338
+3388,"Phải trả, phải nộp khác",,Liability,,No,No,,338
+341,Vay và nợ thuê tài chính,,Liability,,No,Yes,,
+3411,Các khoản đi vay,,Liability,,No,No,,341
+3412,Nợ thuê tài chính,,Liability,,No,No,,341
+343,Trái phiếu phát hành,,Liability,,No,Yes,,
+3431,Trái phiếu thường,,Liability,,No,No,,343
+3432,Trái phiếu chuyển đổi,,Liability,,No,No,,343
+344,"Nhận ký quỹ, ký cược",,Liability,,No,No,,
+347,Thuế thu nhập hoãn lại phải trả,,Liability,,No,No,,
+352,Dự phòng phải trả,,Liability,,No,Yes,,
+3521,"Dự phòng bảo hành sản phẩm, hàng hóa",,Liability,,No,No,,352
+3522,Dự phòng bảo hành công trình xây dựng,,Liability,,No,No,,352
+3523,Dự phòng tái cơ cấu doanh nghiệp,,Liability,,No,No,,352
+3525,Dự phòng phải trả khác,,Liability,,No,No,,352
+353,"Quỹ khen thưởng, phúc lợi",,Liability,,No,Yes,,
+3531,Quỹ khen thưởng,,Liability,,No,No,,353
+3532,Quỹ phúc lợi,,Liability,,No,No,,353
+3533,Quỹ phúc lợi đã hình thành TSCĐ,,Liability,,No,No,,353
+3534,Quỹ thưởng ban quản lý điều hành công ty,,Liability,,No,No,,353
+356,Quỹ phát triển khoa học và công nghệ,,Liability,,No,Yes,,
+3561,Quỹ phát triển khoa học và công nghệ,,Liability,,No,No,,356
+3562,Quỹ phát triển khoa học và công nghệ đã hình thành tài sản,,Liability,,No,No,,356
+357,Quỹ bình ổn giá,,Liability,,No,No,,
+411,Vốn đầu tư của chủ sở hữu,,Owner's Equity,,No,Yes,,
+4111,Vốn góp của chủ sở hữu,,Owner's Equity,,No,Yes,,411
+41111,Cổ phiếu phổ thông có quyền biểu quyết,,Owner's Equity,,No,No,,4111
+41112,Cổ phiếu ưu đãi,,Owner's Equity,,No,No,,4111
+4112,Thặng dư vốn,,Owner's Equity,,No,No,,411
+4113,Quyền chọn chuyển đổi trái phiếu,,Owner's Equity,,No,No,,411
+4118,Vốn khác,,Owner's Equity,,No,No,,411
+412,Chênh lệch đánh giá lại tài sản,,Owner's Equity,,No,No,,
+413,Chênh lệch tỷ giá hối đoái,,Owner's Equity,,No,No,UNREALIZEDGAIN_ACCT,
+413,Chênh lệch tỷ giá hối đoái,,Owner's Equity,,No,No,UNREALIZEDLOSS_ACCT,
+414,Quỹ đầu tư phát triển,,Owner's Equity,,No,No,,
+418,Các quỹ khác thuộc vốn chủ sở hữu,,Owner's Equity,,No,No,,
+419,Cổ phiếu mua lại của chính mình,,Owner's Equity,,No,No,,
+421,Lợi nhuận sau thuế chưa phân phối,,Owner's Equity,,No,Yes,,
+4211,Lợi nhuận sau thuế chưa phân phối lũy kế đến cuối năm trước,,Owner's Equity,,No,No,,421
+4212,Lợi nhuận sau thuế chưa phân phối năm nay,,Owner's Equity,,No,No,,421
+511,Doanh thu bán hàng và cung cấp dịch vụ,,Revenue,,No,Yes,,
+5111,Doanh thu bán hàng hóa,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,P_REVENUE_ACCT,511
+5112,Doanh thu bán sản phẩm,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,,511
+5113,Doanh thu cung cấp dịch vụ,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,,511
+515,Doanh thu hoạt động tài chính,,Revenue,,No,Yes,,
+5151,Lãi tiền gửi có kỳ hạn và cho vay,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,,515
+5152,Chiết khấu thanh toán được hưởng,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,PAYDISCOUNT_REV_ACCT,515
+5153,Lãi chênh lệch tỷ giá,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,REALIZEDGAIN_ACCT,515
+5154,Lãi bán chứng khoán và thanh lý khoản đầu tư,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,,515
+5155,Cổ tức và lợi nhuận được chia,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,,515
+5156,Lãi trái phiếu,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,,515
+5157,Lãi tiền gửi không kỳ hạn,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,B_INTERESTREV_ACCT,515
+521,Các khoản giảm trừ doanh thu,,Revenue,,No,Yes,,
+5211,Chiết khấu thương mại,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,P_TRADEDISCOUNTGRANT_ACCT,521
+5212,Giảm giá hàng bán,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,,521
+5213,Hàng bán bị trả lại,Bổ sung cho iDempiere; không có trong Phụ lục II,Revenue,,No,No,,521
+621,"Chi phí nguyên liệu, vật liệu trực tiếp",,Asset,,No,No,,
+622,Chi phí nhân công trực tiếp,,Asset,,No,No,,
+623,Chi phí sử dụng máy thi công,,Asset,,No,Yes,,
+6231,Chi phí nhân công,,Asset,,No,No,,623
+6232,Chi phí vật liệu,,Asset,,No,No,,623
+6233,Chi phí dụng cụ sản xuất,,Asset,,No,No,,623
+6234,Chi phí khấu hao máy thi công,,Asset,,No,No,,623
+6237,Chi phí dịch vụ mua ngoài,,Asset,,No,No,,623
+6238,Chi phí bằng tiền khác,,Asset,,No,No,,623
+627,Chi phí sản xuất chung,,Asset,,No,Yes,,
+6271,Chi phí nhân viên phân xưởng,,Asset,,No,No,,627
+6272,Chi phí vật liệu,,Asset,,No,No,,627
+6273,Chi phí dụng cụ sản xuất,,Asset,,No,No,,627
+6274,Chi phí khấu hao TSCĐ,,Asset,,No,No,,627
+6275,"Thuế, phí, lệ phí",,Asset,,No,No,,627
+6277,Chi phí dịch vụ mua ngoài,,Asset,,No,No,,627
+6278,Chi phí bằng tiền khác,,Asset,,No,No,,627
+632,Giá vốn hàng bán,,Expense,,No,Yes,,
+6321,Giá vốn hàng đã bán,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,P_COGS_ACCT,632
+6322,Chiết khấu thương mại và thưởng mua hàng được hưởng,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,P_TRADEDISCOUNTREC_ACCT,632
+6323,Điều chỉnh giá vốn,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,P_COSTADJUSTMENT_ACCT,632
+6324,Chênh lệch giá mua,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,P_INVOICEPRICEVARIANCE_ACCT,632
+6324,Chênh lệch giá mua,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,P_PURCHASEPRICEVARIANCE_ACCT,632
+6324,Chênh lệch giá mua,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,PPVOFFSET_ACCT,632
+6324,Chênh lệch giá mua,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,P_RATEVARIANCE_ACCT,632
+6324,Chênh lệch giá mua,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,P_AVERAGECOSTVARIANCE_ACCT,632
+6325,Dự phòng giảm giá hàng tồn kho,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,,632
+635,Chi phí tài chính,,Expense,,No,Yes,,
+6351,Chi phí đi vay,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,B_INTERESTEXP_ACCT,635
+6352,Chiết khấu thanh toán cho khách hàng,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,PAYDISCOUNT_EXP_ACCT,635
+6353,Lỗ chênh lệch tỷ giá,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,REALIZEDLOSS_ACCT,635
+6354,Lỗ bán chứng khoán và thanh lý khoản đầu tư,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,,635
+6355,Dự phòng giảm giá chứng khoán và tổn thất đầu tư,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,,635
+6356,Phí giao dịch chứng khoán và chi phí tài chính khác,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,,635
+641,Chi phí bán hàng,,Expense,,No,Yes,,
+6411,Chi phí nhân viên,,Expense,,No,No,,641
+6412,"Chi phí vật liệu, bao bì",,Expense,,No,No,,641
+6413,"Chi phí dụng cụ, đồ dùng",,Expense,,No,No,,641
+6414,Chi phí khấu hao TSCĐ,,Expense,,No,No,,641
+6415,"Thuế, phí, lệ phí",,Expense,,No,No,,641
+6417,Chi phí dịch vụ mua ngoài,,Expense,,No,No,,641
+6418,Chi phí bằng tiền khác,,Expense,,No,No,,641
+642,Chi phí quản lý doanh nghiệp,,Expense,,No,Yes,,
+6421,Chi phí nhân viên quản lý,,Expense,,No,No,,642
+6422,Chi phí vật liệu quản lý,,Expense,,No,No,,642
+6423,Chi phí đồ dùng văn phòng,,Expense,,No,No,,642
+6424,Chi phí khấu hao TSCĐ,,Expense,,No,No,,642
+6425,"Thuế, phí và lệ phí",,Expense,,No,No,T_EXPENSE_ACCT,642
+6426,Chi phí dự phòng,,Expense,,No,No,WRITEOFF_ACCT,642
+6427,Chi phí dịch vụ mua ngoài,,Expense,,No,No,,642
+6428,Chi phí bằng tiền khác,,Expense,,No,No,P_EXPENSE_ACCT,642
+6428,Chi phí bằng tiền khác,,Expense,,No,No,CB_EXPENSE_ACCT,642
+6428,Chi phí bằng tiền khác,,Expense,,No,No,CH_EXPENSE_ACCT,642
+711,Thu nhập khác,,Revenue,,No,No,CB_RECEIPT_ACCT,
+811,Chi phí khác,,Expense,,No,No,,
+821,Chi phí thuế thu nhập doanh nghiệp,,Expense,,No,Yes,,
+8211,Chi phí thuế TNDN hiện hành,,Expense,,No,Yes,,821
+82111,Chi phí thuế TNDN hiện hành theo quy định của Luật thuế thu nhập doanh nghiệp,,Expense,,No,No,,8211
+82112,Chi phí thuế TNDN bổ sung theo quy định về thuế tối thiểu toàn cầu,,Expense,,No,No,,8211
+8212,Chi phí thuế TNDN hoãn lại,,Expense,,No,No,,821
+911,Xác định kết quả kinh doanh,,Expense,,No,No,,
+998,Tài khoản kỹ thuật của hệ thống,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,Yes,,
+9981,Mặc định khi thiếu cấu hình,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,DEFAULT_ACCT,998
+9982,Cân bằng tạm bút toán,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,SUSPENSEBALANCING_ACCT,998
+9982,Cân bằng tạm bút toán,Bổ sung cho iDempiere; không có trong Phụ lục II,Expense,,No,No,CURRENCYBALANCING_ACCT,998
+999,Cam kết mua bán ngoại bảng,Bổ sung cho iDempiere; không có trong Phụ lục II,Memo,,No,Yes,,
+9991,Cam kết mua hàng,Bổ sung cho iDempiere; không có trong Phụ lục II,Memo,,No,No,COMMITMENTOFFSET_ACCT,999
+9992,Cam kết bán hàng,Bổ sung cho iDempiere; không có trong Phụ lục II,Memo,,No,No,COMMITMENTOFFSETSALES_ACCT,999

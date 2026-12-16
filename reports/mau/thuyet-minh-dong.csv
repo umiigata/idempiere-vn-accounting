@@ -1,0 +1,63 @@
+muc,thu_tu,dau_tk,ten
+V.1,1,111,Tiền mặt
+V.1,2,112,Tiền gửi không kỳ hạn
+V.1,3,113,Tiền đang chuyển
+V.2c,1,221,Đầu tư vào công ty con
+V.2c,2,222,"Đầu tư vào công ty liên doanh, liên kết"
+V.2c,3,228,Đầu tư vào đơn vị khác
+V.2c,4,2292,Dự phòng tổn thất (chưa tách theo khoản đầu tư)
+V.4,2,334,Phải thu của người lao động
+V.4,2,141,Phải thu của người lao động
+V.4,3,244,"Ký cược, ký quỹ"
+V.4,6,1388,Phải thu khác
+V.4,6,3388,Phải thu khác
+V.7,1,151,Hàng mua đang đi đường
+V.7,2,152,"Nguyên liệu, vật liệu"
+V.7,3,153,"Công cụ, dụng cụ"
+V.7,4,62,"Chi phí sản xuất, kinh doanh dở dang"
+V.7,4,154,"Chi phí sản xuất, kinh doanh dở dang"
+V.7,5,155,Sản phẩm
+V.7,6,156,Hàng hóa
+V.7,7,157,Hàng gửi đi bán
+V.7,8,158,"Nguyên liệu, vật tư tại kho bảo thuế"
+V.7,9,2294,Dự phòng giảm giá (chưa tách theo loại hàng)
+V.9,1,211,Nguyên giá TSCĐ hữu hình
+V.9,3,212,Nguyên giá TSCĐ thuê tài chính
+V.9,2,213,Nguyên giá TSCĐ vô hình
+V.9,4,214,Giá trị hao mòn lũy kế
+VII.3,1,6321,Giá vốn của hàng hóa đã bán
+VII.3,1,6323,Giá vốn của hàng hóa đã bán
+VII.3,1,6324,Giá vốn của hàng hóa đã bán
+VII.3,2,6325,Dự phòng giảm giá hàng tồn kho
+VII.3,3,6322,"Các khoản ghi giảm giá vốn: chiết khấu thương mại, thưởng mua hàng"
+VII.5,1,5157,"Lãi tiền gửi, tiền cho vay"
+VII.5,1,5151,"Lãi tiền gửi, tiền cho vay"
+VII.5,2,5156,Lãi trái phiếu
+VII.5,3,5154,"Lãi do bán, thanh lý các khoản đầu tư tài chính"
+VII.5,4,5155,"Cổ tức, lợi nhuận được chia"
+VII.5,5,5153,Lãi chênh lệch tỷ giá
+VII.5,6,5152,Chiết khấu thanh toán được hưởng
+VII.6,1,6351,Chi phí đi vay
+VII.6,2,6354,"Lỗ do bán, thanh lý các khoản đầu tư tài chính"
+VII.6,3,6353,Lỗ chênh lệch tỷ giá
+VII.6,4,6352,Chiết khấu thanh toán phải trả
+VII.6,5,6355,Dự phòng giảm giá chứng khoán kinh doanh và tổn thất đầu tư
+VII.6,6,6356,Chi phí tài chính khác
+VII.10,1,632,Giá vốn hàng hóa đã bán
+VII.10,2,6412,"Chi phí nguyên liệu, vật liệu, dụng cụ"
+VII.10,2,6413,"Chi phí nguyên liệu, vật liệu, dụng cụ"
+VII.10,2,6422,"Chi phí nguyên liệu, vật liệu, dụng cụ"
+VII.10,2,6423,"Chi phí nguyên liệu, vật liệu, dụng cụ"
+VII.10,3,6411,Chi phí nhân công
+VII.10,3,6421,Chi phí nhân công
+VII.10,4,6414,Chi phí khấu hao TSCĐ
+VII.10,4,6424,Chi phí khấu hao TSCĐ
+VII.10,5,6417,Chi phí dịch vụ mua ngoài
+VII.10,5,6427,Chi phí dịch vụ mua ngoài
+VII.10,6,6426,Chi phí dự phòng
+VII.10,7,64,Chi phí khác
+V.12,1,215,Giá trị tài sản sinh học
+V.12,2,215122,Giá trị khấu hao lũy kế
+V.12,3,2295,Dự phòng tổn thất
+V.13,1,217,Nguyên giá
+V.13,2,2147,Giá trị hao mòn lũy kế

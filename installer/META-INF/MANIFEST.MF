@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: VN Accounting installer
+Bundle-SymbolicName: vnacct.installer;singleton:=true
+Bundle-Version: 1.0.0
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Require-Bundle: org.adempiere.base,org.eclipse.equinox.app,org.eclipse.core.runtime

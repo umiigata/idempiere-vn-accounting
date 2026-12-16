@@ -1,0 +1,58 @@
+muc,noi_dung
+I.1,"[Cần bổ sung: loại hình doanh nghiệp, nơi niêm yết nếu có, tỷ lệ vốn nước ngoài nếu có]"
+I.2,"[Cần bổ sung: sản xuất, thương mại, dịch vụ, xây lắp hoặc kết hợp]"
+I.3,[Cần bổ sung: các ngành nghề kinh doanh chính]
+I.4,Chu kỳ kinh doanh thông thường của doanh nghiệp không quá 12 tháng.
+I.5,"[Cần bổ sung: sự kiện về pháp lý, thị trường, sáp nhập, thay đổi quy mô trong năm {NAM} có ảnh hưởng đến Báo cáo tài chính; nếu không có thì ghi không có]"
+I.6,"Danh sách các công ty con:
+{CONG_TY_CON}
+Danh sách trụ sở và đơn vị trực thuộc:
+{DON_VI}
+[Cần bổ sung: địa chỉ, tỷ lệ quyền biểu quyết từng công ty con; danh sách công ty liên doanh, liên kết]"
+I.7,[Cần bổ sung: số lượng người lao động tại ngày {DEN} hoặc bình quân trong kỳ]
+I.8,"[Cần bổ sung: số liệu kỳ này có so sánh được với kỳ trước không, lý do]"
+II.1,"Năm tài chính theo năm dương lịch, từ ngày 01/01 đến ngày 31/12. Báo cáo này lập cho kỳ từ ngày {TU} đến ngày {DEN}."
+II.2,Đồng Việt Nam (VND).
+III.1,Chế độ kế toán doanh nghiệp ban hành theo Thông tư số 99/2025/TT-BTC ngày 27 tháng 10 năm 2025 của Bộ trưởng Bộ Tài chính.
+III.2,[Cần bổ sung: tuyên bố của Ban Giám đốc về việc tuân thủ Chuẩn mực kế toán Việt Nam và Chế độ kế toán; chuẩn mực nào không áp dụng thì ghi rõ]
+IV.2,"[Cần bổ sung: tỷ giá áp dụng khi ghi nhận giao dịch ngoại tệ và khi đánh giá lại cuối kỳ, tên ngân hàng lấy tỷ giá]"
+IV.4,"Tiền gồm tiền mặt, tiền gửi ngân hàng không kỳ hạn và tiền đang chuyển. Tương đương tiền là các khoản đầu tư có thời hạn thu hồi không quá 3 tháng kể từ ngày mua, dễ chuyển đổi thành tiền và không có nhiều rủi ro."
+IV.5,"Chứng khoán kinh doanh được ghi nhận theo giá gốc. Dự phòng giảm giá được lập riêng cho từng mã khi giá thị trường thấp hơn giá gốc.
+[Cần bổ sung: phương pháp tính giá vốn khi bán; chính sách với khoản đầu tư giữ đến ngày đáo hạn, công ty con, công ty liên kết và căn cứ lập dự phòng]"
+IV.6,"Nợ phải thu được theo dõi theo từng đối tượng và thời hạn thanh toán. Số dư bên Nợ và bên Có không bù trừ giữa các đối tượng.
+[Cần bổ sung: tiêu chí và tỷ lệ trích lập dự phòng phải thu khó đòi]"
+IV.7,"[Cần bổ sung: phương pháp tính giá xuất kho, phương pháp hạch toán hàng tồn kho, cách xác định giá trị thuần có thể thực hiện được và mức lập dự phòng]"
+IV.8,[Cần bổ sung: phương pháp khấu hao và thời gian sử dụng hữu ích của từng nhóm tài sản cố định]
+IV.11,[Cần bổ sung: các loại chi phí chờ phân bổ và thời gian phân bổ]
+IV.12,Nợ phải trả người bán được theo dõi theo từng nhà cung cấp và thời hạn thanh toán. Hàng đã nhận nhưng chưa có hóa đơn được ghi nhận theo giá trên đơn mua hàng.
+IV.13,[Cần bổ sung: thời điểm ghi nhận và thời hạn trả cổ tức]
+IV.14,[Cần bổ sung: các khoản chi phí được trích trước và cơ sở ước tính]
+IV.16,[Cần bổ sung: căn cứ trích lập dự phòng bảo hành và các dự phòng phải trả khác]
+IV.18,"[Cần bổ sung: cách theo dõi vay theo đối tượng, kỳ hạn và nguyên tắc vốn hóa chi phí đi vay]"
+IV.21,Vốn góp của chủ sở hữu ghi nhận theo số thực góp theo mệnh giá cổ phiếu. Thặng dư vốn là chênh lệch giữa giá phát hành và mệnh giá. Lợi nhuận chưa phân phối là lợi nhuận sau thuế sau khi trừ cổ tức và các quỹ đã trích.
+IV.22,"Doanh thu bán hàng ghi nhận khi hàng đã giao, quyền kiểm soát đã chuyển cho khách hàng và số tiền xác định được tương đối chắc chắn. Cổ tức ghi nhận khi quyền nhận được xác lập. Lãi tiền gửi và trái phiếu ghi nhận theo thời gian."
+IV.23,"Chiết khấu thương mại, giảm giá hàng bán và hàng bán bị trả lại được ghi giảm doanh thu của kỳ phát sinh."
+IV.24,"Giá vốn ghi nhận cùng kỳ với doanh thu tương ứng.
+[Cần bổ sung: cách ghi nhận chiết khấu và thưởng của nhà cung cấp, phân bổ cho hàng còn tồn kho]"
+IV.25,"Chi phí tài chính gồm chi phí đi vay, lỗ chuyển nhượng và dự phòng các khoản đầu tư, lỗ chênh lệch tỷ giá và chiết khấu thanh toán, ghi nhận theo số phát sinh trong kỳ."
+IV.26,Chi phí bán hàng và chi phí quản lý doanh nghiệp ghi nhận theo thực tế phát sinh trong kỳ.
+IV.28,"[Cần bổ sung: thuế suất thuế thu nhập doanh nghiệp, ưu đãi nếu có, và chính sách thuế hoãn lại]"
+V.2a,"Giá trị hợp lý lấy theo giá đóng cửa gần nhất trong vòng 10 ngày trước ngày lập báo cáo; mã nào chưa có giá thì suy từ giá gốc trừ dự phòng đã trích. Ô để trống là chưa có căn cứ xác định.
+[Cần bổ sung: lý do thay đổi về số lượng và giá trị của từng mã trong kỳ]"
+V.6,"Quá hạn tính theo điều khoản thanh toán trên hóa đơn.
+[Cần bổ sung: khả năng thu hồi và giá trị có thể thu hồi của từng khoản]"
+V.16,"[Cần bổ sung: chi tiết theo từng ngân hàng, lãi suất, tài sản bảo đảm, khoản đến hạn trên 12 tháng]"
+V.19a,Số âm là số nộp thừa hoặc còn được khấu trừ.
+V.27,"[Cần bổ sung: chi tiết cổ đông lớn, số lượng cổ phiếu phổ thông, cổ phiếu quỹ, mệnh giá, cổ tức đã công bố]"
+V.30,"[Cần bổ sung: cam kết thuê hoạt động, tài sản nhận giữ hộ, tài sản cầm cố thế chấp, ngoại tệ theo nguyên tệ, nợ khó đòi đã xử lý]"
+VII.11,"[Cần bổ sung: đối chiếu thuế tính theo thuế suất hiện hành với chi phí thuế thực tế: thu nhập không chịu thuế, chi phí không được khấu trừ]"
+VIII.1,"[Cần bổ sung: tiền bị phong tỏa, ký quỹ hoặc hạn chế sử dụng; nếu không có thì ghi không có]"
+VIII.2,[Cần bổ sung: giao dịch trọng yếu không bằng tiền; nếu không có thì ghi không có]
+IX.1,"[Cần bổ sung: nợ tiềm tàng, bảo lãnh, cam kết; nếu không có thì ghi không có]"
+IX.2,[Cần bổ sung: sự kiện trọng yếu phát sinh sau ngày {DEN}; nếu không có thì ghi không có]
+IX.3,"[Cần bổ sung: danh sách bên liên quan, giao dịch và số dư với từng bên, thù lao Hội đồng quản trị và Ban Giám đốc]"
+IX.4,[Cần bổ sung: doanh thu và kết quả theo ngành hàng hoặc khu vực địa lý]
+IX.5,Số liệu so sánh lấy từ sổ kế toán của kỳ trước trên cùng hệ thống.
+IX.6,[Cần bổ sung: đánh giá của Ban Giám đốc về khả năng hoạt động liên tục]
+IX.7,"[Cần bổ sung: các ước tính quan trọng như dự phòng tồn kho, dự phòng phải thu, thời gian khấu hao]"
+X.1,"Mục 2 được tách thành 2a, 2b, 2c; mục 9, 10 và 11 trình bày chung theo tài khoản; thêm mục 21b và 32a đến 32k cho các chỉ tiêu chưa có bảng riêng. Mục không phát sinh số liệu không được trình bày."
