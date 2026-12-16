@@ -27,26 +27,56 @@ export IDEMPIERE_HOME=/duong/dan/idempiere-server
 export PGPASSWORD=...        # hoặc dùng ~/.pgpass
 ```
 
-**1. Hệ thống tài khoản**
+Trong các lệnh dưới, `idempiere` là tên database, `"Tên tenant"` phải gõ đúng như tên trong hệ thống.
 
-- *Tenant mới:* mở cửa sổ **Initial Client Setup**, bỏ chọn *Use Default CoA*, chọn tệp [coa/tt99.csv](coa/tt99.csv). Cửa sổ này chỉ nạp các tài khoản mặc định, nên sau đó phải chạy lệnh dưới để thêm phần còn lại và dựng cây tài khoản.
-- *Tenant đã có sổ theo số hiệu Việt Nam:* chỉ chạy lệnh dưới. Lệnh chỉ thêm tài khoản còn thiếu, không đổi tên tài khoản đã có.
+| Bước | Làm ở đâu | Kết quả |
+|---|---|---|
+| 1a. Chọn tệp CSV (chỉ khi tạo tenant mới) | Cửa sổ Initial Client Setup | Có tenant mới, nhưng mới có một phần tài khoản |
+| 1b. `./run.sh tai-khoan` | Terminal | Đủ 224 tài khoản, xếp thành cây |
+| 2. `./run.sh cai` | Terminal | Có 5 báo cáo trong menu |
+
+Tenant đã có sổ theo số hiệu Việt Nam thì bỏ qua bước 1a.
+
+### 1a. Chọn tệp CSV khi tạo tenant
+
+Mở cửa sổ **Initial Client Setup**, bỏ chọn *Use Default CoA*, chọn tệp [coa/tt99.csv](coa/tt99.csv).
+
+iDempiere **không nạp hết** tệp này. Nó chỉ lấy những tài khoản cần để tự hạch toán, ví dụ tài khoản phải thu khi xuất hóa đơn; trong tệp, đó là các dòng có ghi mã mặc định như `B_INTERESTREV_ACCT`. Vì vậy cần thêm bước 1b.
+
+### 1b. Bổ sung tài khoản
 
 ```bash
 ./run.sh tai-khoan idempiere "Tên tenant"
 ```
 
-**2. Báo cáo**
+Lệnh đọc lại chính tệp CSV đó và:
+
+- thêm các tài khoản còn thiếu;
+- xếp tài khoản con dưới tài khoản cha, ví dụ 41111 → 4111 → 411;
+- sửa lại những tên bị iDempiere bỏ mất dấu phẩy.
+
+Ngoài việc trả lại dấu phẩy, lệnh không đổi tên, loại hay số dư của tài khoản đã có. Chạy lại khi tệp CSV có thêm tài khoản.
+
+### 2. Cài báo cáo
 
 ```bash
 ./run.sh cai idempiere "Tên tenant"
 ```
 
-Đăng xuất rồi đăng nhập lại, gõ `B01`, `B02`, `B03`, `B09` hoặc `S06` vào ô tìm menu. Chạy lại lệnh để cập nhật; lời thuyết minh đã sửa được giữ nguyên.
+iDempiere không có sẵn báo cáo theo mẫu Việt Nam, nên lệnh này thêm vào:
 
-Lệnh `cai` tạo các bảng và hàm `vn_fs_*`, bảng `VN_FS_Note`, 5 báo cáo, cửa sổ sửa lời thuyết minh và các mục menu; chỉ cấp quyền cho vai trò của tenant được nêu. Không sửa chứng từ hay sổ cái. Các bảng `vn_fs_*` dùng chung cho mọi tenant trong database.
+- **Quy tắc xếp tài khoản:** tài khoản nào vào chỉ tiêu nào, ví dụ 1311 vào mã 131 của B01.
+- **Công thức tính:** các bảng và hàm `vn_fs_*`, đọc sổ cái rồi cộng theo quy tắc trên.
+- **Mẫu in và menu** của 5 báo cáo, chỉ cấp quyền cho vai trò của tenant được nêu.
+- **Cửa sổ "Nội dung thuyết minh B09"** (bảng `VN_FS_Note`) để nhập phần lời, vì sổ cái chỉ có số.
 
-**3. Xuất bằng lệnh** (không bắt buộc)
+Đăng xuất rồi đăng nhập lại, gõ `B01`, `B02`, `B03`, `B09` hoặc `S06` vào ô tìm menu.
+
+Báo cáo lấy số từ sổ cái mỗi lần mở, nên bút toán ghi sổ sau này tự có trong báo cáo, không cần chạy lại lệnh. Chỉ chạy lại khi sửa quy tắc trong `reports/mau/` hoặc tải bản mới của repo; lời thuyết minh đã sửa được giữ nguyên.
+
+Lệnh không sửa chứng từ hay sổ cái. Các bảng `vn_fs_*` dùng chung cho mọi tenant trong database.
+
+### 3. Xuất bằng lệnh (không bắt buộc)
 
 ```bash
 ./run.sh xuat idempiere "Tên tenant" TenUser ./ra 2026-01-01 2026-12-31
