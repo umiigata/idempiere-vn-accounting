@@ -143,7 +143,7 @@ Sửa tệp trong `reports/mau/` rồi chạy lại `./run.sh cai`. Tài khoản
 
 - **Nguồn đối chiếu.** Điều 11 được đọc từ bản PDF có chữ ký số. Phụ lục II, mẫu B01, B02, B03 và hướng dẫn lập ở Phụ lục IV được đối chiếu với **bản chép lại** của bên thứ ba, chưa đối chiếu với bản có chữ ký. Mẫu B09 phần V đến IX chưa đối chiếu được.
 - **B09, số mục:** bản này nhảy từ V sang VII. Cần kiểm tra lại với bản gốc.
-- **Ngắn hạn và dài hạn chưa được tách.** Phải thu, phải trả, vay, trái phiếu thường, chi phí chờ phân bổ, dự phòng phải trả đều vào ngắn hạn. Trái phiếu giữ đến ngày đáo hạn chỉ tách được khi có bảng của một plugin đầu tư riêng (`inv_*`), hiện chưa công bố; không có thì bỏ qua.
+- **Ngắn hạn và dài hạn chưa được tách.** Phải thu, phải trả, vay, trái phiếu thường, chi phí chờ phân bổ, dự phòng phải trả đều vào ngắn hạn. Trái phiếu giữ đến ngày đáo hạn chỉ tách được khi có bảng `inv_*` của plugin đầu tư [idempiere-vn-investment](https://github.com/umiigata/idempiere-vn-investment); không có thì bỏ qua.
 - **Không hợp nhất.** Nhiều đơn vị chỉ được cộng gộp; doanh thu, giá vốn nội bộ chưa loại trừ.
 - **Tương đương tiền** (mã 112) và tiền bị hạn chế sử dụng chưa tách khỏi 1281 và 111, 112.
 - **B02:** thanh lý tài sản cố định và bất động sản đầu tư chưa bù trừ thành số thuần; lãi trên cổ phiếu để trống.
@@ -177,4 +177,4 @@ Cần nhất là kế toán soát `reports/mau/*.csv` và đối chiếu với v
 
 ## Giấy phép
 
-[GNU GPL v2](LICENSE), cùng giấy phép với iDempiere. Phần mềm được cung cấp nguyên trạng, không bảo hành; người lập và ký báo cáo chịu trách nhiệm về số liệu.
+[GNU GPL](LICENSE), phiên bản 2 hoặc (tùy bạn chọn) bất kỳ phiên bản nào về sau; cùng giấy phép với iDempiere. Phần mềm được cung cấp nguyên trạng, không bảo hành; người lập và ký báo cáo chịu trách nhiệm về số liệu.
