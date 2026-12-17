@@ -1,8 +1,8 @@
 # iDempiere Vietnam Accounting (Thông tư 99/2025/TT-BTC)
 
-Hệ thống tài khoản và năm báo cáo tài chính theo Thông tư 99/2025/TT-BTC cho **iDempiere 14**, lấy số thẳng từ sổ cái.
+Hệ thống tài khoản và năm báo cáo tài chính theo Thông tư 99/2025/TT-BTC cho **iDempiere 14**, lấy số thẳng từ sổ cái. Kèm một bảng kê thuế GTGT để đối chiếu trước khi kê khai.
 
-> **English summary:** Vietnamese chart of accounts and statutory financial statements (balance sheet B01, income statement B02, indirect cash flow B03, notes B09, trial balance S06) under Circular 99/2025/TT-BTC for iDempiere 14 on PostgreSQL. Reports are SQL functions plus Jasper forms, so the running server needs no restart. **Beta: have a chief accountant review before statutory use.**
+> **English summary:** Vietnamese chart of accounts and statutory financial statements (balance sheet B01, income statement B02, indirect cash flow B03, notes B09, trial balance S06) and an optional input/output VAT listing, under Circular 99/2025/TT-BTC for iDempiere 14 on PostgreSQL. Reports are SQL functions plus Jasper forms, so the running server needs no restart. **Beta: have a chief accountant review before statutory use.**
 
 > **Bản thử nghiệm.** Chưa được kế toán trưởng hay kiểm toán xác nhận. Đọc mục [Giới hạn](#giới-hạn) trước khi dùng để nộp báo cáo.
 
@@ -13,6 +13,7 @@ Hệ thống tài khoản và năm báo cáo tài chính theo Thông tư 99/2025
 | Báo cáo lưu chuyển tiền tệ, phương pháp gián tiếp | B03-DN | [PDF](docs/sample/B03_DN.pdf) |
 | Bản thuyết minh báo cáo tài chính | B09-DN | [PDF](docs/sample/B09_DN.pdf) |
 | Bảng cân đối số phát sinh | S06-DN | [PDF](docs/sample/S06_DN.pdf) |
+| Bảng kê thuế GTGT mua vào, bán ra (tùy chọn) | Để đối chiếu, không phải mẫu nhà nước | [PDF](docs/sample/BANG_KE_THUE_GTGT.pdf) |
 
 Số liệu trong bản xem thử là của một công ty không có thật, sinh từ [test/but-toan.csv](test/but-toan.csv).
 
@@ -34,6 +35,7 @@ Trong các lệnh dưới, `idempiere` là tên database, `"Tên tenant"` phải
 | 1a. Chọn tệp CSV (chỉ khi tạo tenant mới) | Cửa sổ Initial Client Setup | Có tenant mới, nhưng mới có một phần tài khoản |
 | 1b. `./run.sh tai-khoan` | Terminal | Đủ 224 tài khoản, xếp thành cây |
 | 2. `./run.sh cai` | Terminal | Có 5 báo cáo trong menu |
+| 3. `./run.sh thue` (không bắt buộc) | Terminal | Báo cáo thuế hóa đơn in gọn theo mua vào, bán ra, thuế suất |
 
 Tenant đã có sổ theo số hiệu Việt Nam thì bỏ qua bước 1a.
 
@@ -76,7 +78,28 @@ Báo cáo lấy số từ sổ cái mỗi lần mở, nên bút toán ghi sổ s
 
 Lệnh không sửa chứng từ hay sổ cái. Các bảng `vn_fs_*` dùng chung cho mọi tenant trong database.
 
-### 3. Xuất bằng lệnh (không bắt buộc)
+### 3. Bảng kê thuế GTGT (không bắt buộc)
+
+```bash
+./run.sh thue idempiere "Tên tenant"              # chỉ mẫu in
+./run.sh thue idempiere "Tên tenant" khoan-nop    # thêm ba khoản nộp thuế
+```
+
+iDempiere có sẵn báo cáo **Invoice Tax** nhưng in hơn một trăm cột. Lệnh này thêm mẫu in **Bảng kê thuế GTGT** chỉ 9 cột, cộng theo mua vào, bán ra và thuế suất. Nếu tenant đã có mẫu in mặc định cho báo cáo này thì mẫu đó vẫn là mặc định.
+
+Với `khoan-nop`, lệnh thêm ba khoản mục (Charge) để ghi tiền nộp thuế thẳng trên sổ phụ ngân hàng:
+
+| Khoản mục | Tài khoản |
+|---|---|
+| Nộp thuế GTGT | 33311 |
+| Nộp thuế thu nhập doanh nghiệp | 3334 |
+| Nộp thuế thu nhập cá nhân | 3335 |
+
+Thiếu một trong ba tài khoản thì lệnh báo lỗi và không thêm gì. Chạy lại không sinh trùng, không đổi mẫu in hay khoản mục đã có. Muốn cài lại mẫu in thì đổi tên mẫu cũ rồi chạy lệnh.
+
+Xem báo cáo: mở **Invoice Tax**, chọn khoảng **ngày hạch toán** của kỳ. Vai trò phân quyền thủ công phải được cấp quyền cho báo cáo này.
+
+### 4. Xuất bằng lệnh (không bắt buộc)
 
 ```bash
 ./run.sh xuat idempiere "Tên tenant" TenUser ./ra 2026-01-01 2026-12-31
@@ -87,6 +110,7 @@ Lệnh không sửa chứng từ hay sổ cái. Các bảng `vn_fs_*` dùng chun
 - Trọn năm 01/01 đến 31/12 in mẫu năm; khoảng khác in mẫu giữa niên độ, ví dụ B01a-DN.
 - Đơn vị để trống là cộng gộp mọi đơn vị người dùng được xem.
 - Dòng **CẢNH BÁO** màu đỏ hiện khi tài sản lệch nguồn vốn, tiền lệch sổ cái, thuyết minh lệch báo cáo, có tài khoản chưa xếp vào chỉ tiêu, hoặc tài khoản kỹ thuật 998x còn số dư.
+- Bảng kê thuế: cột **Bán ra** đánh dấu là hóa đơn bán, không đánh dấu là hóa đơn mua. `N Σ` là tổng mua vào, `Y Σ` là tổng bán ra. Dòng `Σ` cuối cùng cộng lẫn cả hai, bỏ qua.
 - B09: sửa phần lời ở cửa sổ **Nội dung thuyết minh B09**. Chỗ còn `[Cần bổ sung: ...]` in màu đỏ. Lời mẫu chỉ là gợi ý, không phải chính sách kế toán của doanh nghiệp bạn.
 
 ## Hệ thống tài khoản
@@ -125,6 +149,11 @@ Sửa tệp trong `reports/mau/` rồi chạy lại `./run.sh cai`. Tài khoản
 - **B02:** thanh lý tài sản cố định và bất động sản đầu tư chưa bù trừ thành số thuần; lãi trên cổ phiếu để trống.
 - **B03:** trả nợ mua tài sản cố định qua 331 nằm ở mã 11 thay vì 21; lãi vay trích trước rồi mới trả nằm ở mã 11 thay vì 14; chênh lệch tỷ giá chưa thực hiện (mã 04) và lãi lỗ thanh lý tài sản cố định chưa tách. Tổng lưu chuyển tiền vẫn khớp.
 - **B09** chưa tách được theo ngân hàng, nhóm tài sản, kỳ hạn vay và bên liên quan; phải ghi bằng lời. Lời không lưu riêng từng năm.
+- **Bảng kê thuế GTGT chỉ để đối chiếu,** không phải tờ khai và không nộp được cho cơ quan thuế. Bảng lấy từ hóa đơn, không lấy từ sổ cái, nên:
+  - có cả hóa đơn còn nháp: hoàn tất hoặc hủy hết trước khi in;
+  - không có thuế ghi bằng bút toán tay;
+  - hóa đơn ngoại tệ hiện theo nguyên tệ và cộng chung với VND, nên dòng cộng sẽ sai nếu kỳ đó có hóa đơn ngoại tệ;
+  - không biết hóa đơn mua vào có đủ điều kiện khấu trừ hay không.
 - Chỉ lập cho doanh nghiệp đáp ứng giả định hoạt động liên tục, đồng tiền kế toán VND.
 
 ## Kiểm tra
@@ -135,7 +164,7 @@ pg_restore --no-owner -d vnacct_test ban-sao-luu-idempiere-14-sach.dump
 test/run.sh vnacct_test
 ```
 
-Tập lệnh tạo một tenant mẫu bằng chính [coa/tt99.csv](coa/tt99.csv), ghi sổ 87 bút toán qua máy kế toán của iDempiere, rồi chạy 237 phép so sánh: từng chỉ tiêu với [số mong đợi](test/mong-doi.csv), B09 với B01 và B02, từng tháng, sang năm sau, trước và sau kết chuyển 911. Sau đó thử cài lại và cài cho tenant thứ hai. Chỉ chạy được trên database có tên kết thúc bằng `_test`.
+Tập lệnh tạo một tenant mẫu bằng chính [coa/tt99.csv](coa/tt99.csv), ghi sổ 87 bút toán qua máy kế toán của iDempiere, rồi chạy 237 phép so sánh: từng chỉ tiêu với [số mong đợi](test/mong-doi.csv), B09 với B01 và B02, từng tháng, sang năm sau, trước và sau kết chuyển 911. Sau đó thử cài lại, cài cho tenant thứ hai, và in bảng kê thuế từ 6 hóa đơn mẫu để so với [kết quả mong đợi](test/mong-doi-bang-ke.csv). Chỉ chạy được trên database có tên kết thúc bằng `_test`.
 
 ## Đóng góp
 

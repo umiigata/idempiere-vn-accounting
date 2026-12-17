@@ -3,11 +3,12 @@
 #
 #   ./run.sh tai-khoan <database> "<tenant>"                                  bổ sung tài khoản còn thiếu và cây tài khoản
 #   ./run.sh cai       <database> "<tenant>"                                  cài hoặc cập nhật 5 báo cáo
+#   ./run.sh thue      <database> "<tenant>" [khoan-nop]                      thêm mẫu in Bảng kê thuế GTGT; khoan-nop: thêm ba khoản nộp thuế
 #   ./run.sh xuat      <database> "<tenant>" <user> <thư mục> <từ> <đến> [đơn vị]   xuất PDF và Excel, ngày dạng 2026-12-31
 #
 # Biến môi trường: IDEMPIERE_HOME (bắt buộc), PGPASSWORD hoặc ~/.pgpass, JAVA_HOME; PGHOST, PGPORT, PGUSER nếu khác mặc định.
 set -euo pipefail
-huong_dan() { sed -n '2,8s/^# \{0,1\}//p' "$0"; exit 1; }
+huong_dan() { sed -n '2,9s/^# \{0,1\}//p' "$0"; exit 1; }
 loi() { echo "LỖI: $*" >&2; exit 1; }
 [ $# -ge 3 ] || huong_dan
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -34,11 +35,13 @@ case "$VIEC" in
       -c "\\copy vn_fs_cash from mau/luu-chuyen.csv csv header force not null ma_thu,ma_chi" -f sql/b09.sql \
       -c "\\copy vn_fs_tm_muc from mau/thuyet-minh-muc.csv csv header force not null ma" -c "\\copy vn_fs_tm_dong from mau/thuyet-minh-dong.csv csv header" \
       -c "\\copy vn_fs_tm_loi from mau/thuyet-minh-loi.csv csv header" ;;
+  thue) LOP=vnacct.Thue; [ -z "${1:-}" ] || [ "$1" = khoan-nop ] || huong_dan
+    OPT+=(-Dvn.them="${1:-}") ;;
   xuat) LOP=vnacct.BaoCao; [ $# -ge 4 ] || huong_dan
     mkdir -p "$2"; OPT+=(-Dvn.user="$1" -Dvn.ra="$(cd "$2" && pwd)" -Dvn.tu="$3" -Dvn.den="$4"); [ -z "${5:-}" ] || OPT+=(-Dvn.org="$5") ;;
-  tenant-thu|but-toan) LOP=vnacct.TenantThu # chỉ test/run.sh gọi
+  tenant-thu|but-toan|hoa-don|in-bang-ke) LOP=vnacct.TenantThu # chỉ test/run.sh gọi
     [[ "$DB" == *_test ]] || loi "$VIEC chỉ chạy trên database có tên kết thúc bằng _test"
-    SRC+=("$HERE"/test/src/vnacct/*.java); OPT+=(-Dvn.buttoan="$HERE/test/but-toan.csv") ;;
+    SRC+=("$HERE"/test/src/vnacct/*.java); OPT+=(-Dvn.buttoan="$HERE/test/but-toan.csv" -Dvn.ra="${1:-}") ;;
   *) huong_dan ;;
 esac
 

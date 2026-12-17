@@ -7,7 +7,9 @@ import java.nio.file.Path;
 import java.sql.Timestamp;
 
 import org.compiere.model.*;
+import org.compiere.print.MPrintFormat;
 import org.compiere.print.PrintUtil;
+import org.compiere.print.ReportEngine;
 import org.compiere.process.DocAction;
 import org.compiere.process.DocumentEngine;
 import org.compiere.util.*;
@@ -20,8 +22,12 @@ public class TenantThu extends ChayViec {
 
 	@Override
 	void chay() throws Exception {
-		if ("tenant-thu".equals(System.getProperty("vn.viec"))) taoTenant();
-		else butToan();
+		switch (System.getProperty("vn.viec")) {
+		case "tenant-thu": taoTenant(); break;
+		case "but-toan": butToan(); break;
+		case "hoa-don": hoaDon(); break;
+		default: inBangKe();
+		}
 	}
 
 	void taoTenant() throws Exception {
@@ -116,5 +122,95 @@ public class TenantThu extends ChayViec {
 			n++;
 		}
 		say("Đã ghi sổ " + n + " bút toán");
+	}
+
+	/** Hóa đơn mẫu cho bảng kê thuế: bán (có hóa đơn trên 10 tỷ để thử độ rộng cột), khách trả lại, mua hai mức thuế, và một hóa đơn tháng sau phải nằm ngoài bảng kê. */
+	void hoaDon() throws Exception {
+		int client = tenant(), org = DB.getSQLValueEx(null, "SELECT MIN(AD_Org_ID) FROM AD_Org WHERE AD_Client_ID=?", client);
+		login(client, org, 100, 0);
+		Env.setContext(ctx, Env.C_CURRENCY_ID, VND);
+		int[] muc = { khoanThue("10"), khoanThue("8") };
+		hoaDon(client, org, true, "KH1", "ARI", "2026-12-05", 12100, muc[0]);
+		hoaDon(client, org, true, "KH1", "ARC", "2026-12-20", 20, muc[0]);
+		hoaDon(client, org, true, "KH2", "ARI", "2026-12-21", 50, muc[1]);
+		hoaDon(client, org, false, "NCC1", "API", "2026-12-06", 60, muc[0]);
+		hoaDon(client, org, false, "NCC2", "API", "2026-12-07", 25, muc[1]);
+		hoaDon(client, org, false, "NCC2", "API", "2026-11-30", 999, muc[1]);
+		say("Đã lập 6 hóa đơn");
+	}
+
+	int khoanThue(String phanTram) {
+		MTaxCategory n = new MTaxCategory(ctx, 0, null);
+		n.setAD_Org_ID(0);
+		n.setName("GTGT " + phanTram + "%");
+		n.saveEx();
+		MTax t = new MTax(ctx, "GTGT " + phanTram + "%", new BigDecimal(phanTram), n.get_ID(), null);
+		t.setAD_Org_ID(0);
+		t.setValidFrom(Timestamp.valueOf("2025-07-01 00:00:00"));
+		t.saveEx();
+		MCharge c = new MCharge(ctx, 0, null);
+		c.setAD_Org_ID(0);
+		c.setName("Dịch vụ " + phanTram + "%");
+		c.setC_TaxCategory_ID(n.get_ID());
+		c.saveEx();
+		return c.get_ID() * 1000 + Integer.parseInt(phanTram);
+	}
+
+	void hoaDon(int client, int org, boolean ban, String doiTac, String loai, String ngay, int trieu, int muc) {
+		MBPartner b = new MBPartner(ctx, DB.getSQLValueEx(null, "SELECT C_BPartner_ID FROM C_BPartner WHERE AD_Client_ID=? AND Value=?", client, doiTac), null);
+		if (b.getLocations(true).length == 0) {
+			MLocation d = new MLocation(ctx, VN, 0, "Hà Nội", null);
+			d.setAD_Org_ID(0);
+			d.saveEx();
+			MBPartnerLocation l = new MBPartnerLocation(b);
+			l.setC_Location_ID(d.get_ID());
+			l.saveEx();
+			b.setTaxID((ban ? "010000000" : "020000000") + doiTac.charAt(doiTac.length() - 1));
+			b.saveEx();
+		}
+		Timestamp n = Timestamp.valueOf(ngay + " 00:00:00");
+		MInvoice h = new MInvoice(ctx, 0, null);
+		h.setAD_Org_ID(org);
+		h.setC_DocTypeTarget_ID(DB.getSQLValueEx(null, "SELECT MIN(C_DocType_ID) FROM C_DocType WHERE AD_Client_ID=? AND DocBaseType=?", client, loai));
+		h.setIsSOTrx(ban);
+		h.setBPartner(b);
+		h.setDateInvoiced(n);
+		h.setDateAcct(n);
+		h.setM_PriceList_ID(DB.getSQLValueEx(null, "SELECT MIN(M_PriceList_ID) FROM M_PriceList WHERE AD_Client_ID=?", client));
+		h.setC_Currency_ID(VND);
+		h.setC_PaymentTerm_ID(DB.getSQLValueEx(null, "SELECT MIN(C_PaymentTerm_ID) FROM C_PaymentTerm WHERE AD_Client_ID=?", client));
+		h.setSalesRep_ID(100);
+		h.saveEx();
+		MInvoiceLine l = new MInvoiceLine(h);
+		l.setC_Charge_ID(muc / 1000);
+		l.setQty(1);
+		l.setPrice(new BigDecimal(trieu).movePointRight(6));
+		l.setC_Tax_ID(DB.getSQLValueEx(null, "SELECT C_Tax_ID FROM C_Tax WHERE AD_Client_ID=? AND Name=?", client, "GTGT " + muc % 1000 + "%"));
+		l.saveEx();
+		h.load(null);
+		boolean ok = h.processIt(DocAction.ACTION_Complete);
+		h.saveEx();
+		can(ok, "hóa đơn " + ngay + ": " + h.getProcessMsg());
+	}
+
+	/** In bảng kê tháng 12/2026 bằng đúng máy in báo cáo của iDempiere, ra CSV để so số và PDF để xem thử */
+	void inBangKe() throws Exception {
+		int client = tenant();
+		login(client, 0, 100, DB.getSQLValueEx(null, "SELECT MIN(AD_Role_ID) FROM AD_Role WHERE AD_Client_ID=? AND IsManual='N'", client));
+		int id = DB.getSQLValueEx(null, "SELECT AD_PrintFormat_ID FROM AD_PrintFormat WHERE AD_Client_ID=? AND Name=? AND IsDefault='Y'", client, Thue.MAU);
+		can(id > 0, "không thấy mẫu in mặc định " + Thue.MAU);
+		MPrintFormat f = MPrintFormat.get(ctx, id, true);
+		Language vi = Language.getLanguage("vi_VN");
+		f.setLanguage(vi);
+		f.setTranslationLanguage(vi);
+		MQuery q = new MQuery(Thue.VIEW);
+		q.addRangeRestriction("DateAcct", Timestamp.valueOf("2026-12-01 00:00:00"), Timestamp.valueOf("2026-12-31 00:00:00"), "Ngày hạch toán", "01/12/2026", "31/12/2026");
+		ReportEngine re = new ReportEngine(ctx, f, q, new PrintInfo(Thue.MAU, f.getAD_Table_ID(), 0));
+		String ra = System.getProperty("vn.ra");
+		can(re.createCSV(new File(ra, "BANG_KE_THUE_GTGT.csv"), ';', vi), "không xuất được CSV");
+		can(re.createPDF(new File(ra, "BANG_KE_THUE_GTGT.pdf")), "không xuất được PDF");
+		int trang = re.getLayout().getNumberOfPages();
+		can(trang == 1, "bảng kê phải vừa một trang ngang, đang ra " + trang + " trang");
+		say("Đã in " + Thue.MAU);
 	}
 }
