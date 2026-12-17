@@ -86,7 +86,7 @@ Lệnh không sửa chứng từ hay sổ cái. Các bảng `vn_fs_*` dùng chun
 
 - Trọn năm 01/01 đến 31/12 in mẫu năm; khoảng khác in mẫu giữa niên độ, ví dụ B01a-DN.
 - Đơn vị để trống là cộng gộp mọi đơn vị người dùng được xem.
-- Dòng **CẢNH BÁO** màu đỏ hiện khi tài sản lệch nguồn vốn, tiền lệch sổ cái, thuyết minh lệch báo cáo, hoặc có tài khoản chưa xếp vào chỉ tiêu.
+- Dòng **CẢNH BÁO** màu đỏ hiện khi tài sản lệch nguồn vốn, tiền lệch sổ cái, thuyết minh lệch báo cáo, có tài khoản chưa xếp vào chỉ tiêu, hoặc tài khoản kỹ thuật 998x còn số dư.
 - B09: sửa phần lời ở cửa sổ **Nội dung thuyết minh B09**. Chỗ còn `[Cần bổ sung: ...]` in màu đỏ. Lời mẫu chỉ là gợi ý, không phải chính sách kế toán của doanh nghiệp bạn.
 
 ## Hệ thống tài khoản
@@ -135,7 +135,7 @@ pg_restore --no-owner -d vnacct_test ban-sao-luu-idempiere-14-sach.dump
 test/run.sh vnacct_test
 ```
 
-Tập lệnh tạo một tenant mẫu bằng chính [coa/tt99.csv](coa/tt99.csv), ghi sổ 87 bút toán qua máy kế toán của iDempiere, rồi chạy 231 phép so sánh: từng chỉ tiêu với [số mong đợi](test/mong-doi.csv), B09 với B01 và B02, từng tháng, sang năm sau, trước và sau kết chuyển 911. Sau đó thử cài lại và cài cho tenant thứ hai. Chỉ chạy được trên database có tên kết thúc bằng `_test`.
+Tập lệnh tạo một tenant mẫu bằng chính [coa/tt99.csv](coa/tt99.csv), ghi sổ 87 bút toán qua máy kế toán của iDempiere, rồi chạy 237 phép so sánh: từng chỉ tiêu với [số mong đợi](test/mong-doi.csv), B09 với B01 và B02, từng tháng, sang năm sau, trước và sau kết chuyển 911. Sau đó thử cài lại và cài cho tenant thứ hai. Chỉ chạy được trên database có tên kết thúc bằng `_test`.
 
 ## Đóng góp
 

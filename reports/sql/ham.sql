@@ -126,10 +126,12 @@ BEGIN
     SELECT COALESCE(SUM(q.no_ - q.co), 0) INTO x FROM vn_fs_fact(p_client, p_schema, o, p_to) q WHERE q.tk LIKE '11%';
     IF round(x - (a ->> '70')::numeric, 2) <> 0 THEN cb := 'Tiền cuối kỳ lệch sổ cái ' || to_char((a ->> '70')::numeric - x, 'FM999G999G999G999G990') || '. '; END IF;
   END IF;
-  SELECT string_agg(DISTINCT q.tk, ', ') INTO t FROM vn_fs_fact(p_client, p_schema, o, p_to) q WHERE q.loai_tk <> 'M' AND q.tk NOT LIKE '911%' AND (q.tk LIKE '998%' OR CASE p_bc
+  -- Tài khoản tạm 998 chỉ báo khi còn số dư: sai rồi đã đảo thì thôi
+  SELECT string_agg(q.tk, ', ' ORDER BY q.tk) INTO t FROM (SELECT f.tk, f.loai_tk, SUM(f.no_ - f.co) AS du FROM vn_fs_fact(p_client, p_schema, o, p_to) f GROUP BY f.tk, f.loai_tk) q
+    WHERE q.loai_tk <> 'M' AND q.tk NOT LIKE '911%' AND (CASE WHEN q.tk LIKE '998%' THEN round(q.du, 2) <> 0 ELSE CASE p_bc
       WHEN 'B01' THEN q.loai_tk NOT IN ('E', 'R') AND NOT EXISTS (SELECT 1 FROM vn_fs_acct m WHERE m.bao_cao = 'B01' AND q.tk LIKE m.dau_tk || '%')
       WHEN 'B02' THEN q.loai_tk IN ('E', 'R') AND NOT EXISTS (SELECT 1 FROM vn_fs_acct m WHERE m.bao_cao = 'B02' AND q.tk LIKE m.dau_tk || '%')
-      ELSE NOT EXISTS (SELECT 1 FROM vn_fs_cash m WHERE q.tk LIKE m.dau_tk || '%') END);
+      ELSE NOT EXISTS (SELECT 1 FROM vn_fs_cash m WHERE q.tk LIKE m.dau_tk || '%') END END);
   IF t IS NOT NULL THEN cb := cb || 'Tài khoản chưa xếp vào chỉ tiêu hoặc là tài khoản kỹ thuật: ' || t || '. '; END IF;
   RETURN QUERY SELECT l.thu_tu, l.ma, l.ten, l.kieu, round(COALESCE((a ->> l.ma)::numeric, 0)), round(COALESCE((b ->> l.ma)::numeric, 0)), cb FROM vn_fs_line l
     WHERE l.bao_cao = p_bc AND (COALESCE(p_hide, 'N') <> 'Y' OR l.kieu IN ('T', 'H') OR (l.kieu = 'N' AND l.ma = '') OR COALESCE((a ->> l.ma)::numeric, 0) <> 0 OR COALESCE((b ->> l.ma)::numeric, 0) <> 0)

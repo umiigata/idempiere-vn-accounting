@@ -63,7 +63,12 @@ DO $$ DECLARE r record; l numeric := 0; BEGIN
 INSERT INTO kq SELECT 'Sau kết chuyển: số chỉ tiêu đổi', COUNT(*), 0 FROM goc JOIN LATERAL pg_temp.bc(goc.b, '2026-01-01', '2026-12-31') q ON q.ma = goc.ma WHERE q.nay <> goc.nay
   UNION ALL SELECT 'Sau kết chuyển: B09 lệch', pg_temp.lech('2026-01-01', '2026-12-31'), 0 UNION ALL SELECT 'Sau kết chuyển: 2027 420a', pg_temp.so('B01', '420a', '2027-01-01', '2027-03-31'), 1511000000;
 
--- 5. Làm sai cố ý thì phải cảnh báo
+-- 5. Tài khoản kỹ thuật 998: đã về 0 thì không cảnh báo, còn số dư thì phải cảnh báo
+DO $$ BEGIN PERFORM pg_temp.j('2026-12-30', 2, '9982', '112', 5000000); PERFORM pg_temp.j('2026-12-31', 3, '112', '9982', 5000000); END $$;
+INSERT INTO kq SELECT '9982 đã về 0: cảnh báo ' || b, COUNT(q.ma), 0 FROM unnest(ARRAY['B01', 'B02', 'B03']) b LEFT JOIN LATERAL pg_temp.bc(b, '2026-01-01', '2026-12-31') q ON q.canhbao <> '' GROUP BY b;
+INSERT INTO kq SELECT '9982 còn số dư: phải cảnh báo ' || b, COUNT(*), 1 FROM unnest(ARRAY['B01', 'B02', 'B03']) b CROSS JOIN LATERAL (SELECT canhbao FROM pg_temp.bc(b, '2026-01-01', '2026-12-30') LIMIT 1) q WHERE canhbao LIKE '%9982%' GROUP BY b;
+
+-- 6. Làm sai cố ý thì phải cảnh báo
 DELETE FROM vn_fs_acct WHERE bao_cao = 'B01' AND dau_tk = '242';
 INSERT INTO kq SELECT 'Bỏ xếp tài khoản 242: B01 phải cảnh báo', COUNT(*), 1 FROM (SELECT canhbao FROM pg_temp.bc('B01', '2026-01-01', '2026-12-31') LIMIT 1) q WHERE canhbao LIKE '%242%' AND canhbao LIKE '%lệch%';
 
